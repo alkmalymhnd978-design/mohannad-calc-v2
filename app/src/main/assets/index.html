@@ -423,5 +423,14 @@ function clearBinary() {
 }
 
 </script>
+ <div id="settingsMenu" style="display:none;position:fixed;top:60px;left:15px;background:#1e293b;padding:15px;border-radius:15px;z-index:9999">
+<button onclick="setTheme('dark')">🌙 ليلي</button>
+<button onclick="setTheme('light')">☀️ عادي</button>
+</div>
+<script>
+function settings(){var m=document.getElementById('settingsMenu');m.style.display=m.style.display=='block'?'none':'block';}
+function setTheme(t){document.documentElement.style.filter=t=='light'?'invert(1) hue-rotate(180deg)':'none';localStorage.setItem('theme',t);}
+if(localStorage.getItem('theme')=='light')setTheme('light');
+</script>
 </body>
 </html>
