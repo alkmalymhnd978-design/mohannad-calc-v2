@@ -432,5 +432,16 @@ function settings(){var m=document.getElementById('settingsMenu');m.style.displa
 function setTheme(t){document.documentElement.style.filter=t=='light'?'invert(1) hue-rotate(180deg)':'none';localStorage.setItem('theme',t);}
 if(localStorage.getItem('theme')=='light')setTheme('light');
 </script>
+ <style>
+button{
+  box-shadow:0 4px 0 rgba(0,0,0,.35),0 6px 10px rgba(0,0,0,.25);
+  transform:translateY(0);
+  transition:all .08s;
+}
+button:active{
+  box-shadow:0 1px 0 rgba(0,0,0,.35);
+  transform:translateY(3px);
+}
+ </style>
 </body>
 </html>
