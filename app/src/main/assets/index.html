@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهند الكمالي | الحاسبة</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111;color:white;
+ font-family:Arial,sans-serif;
+ transition:.3s;
+}
+header{
+ padding:20px;display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #333;
+}
+.brand{color:#d8b66a;font-size:17px;font-weight:bold}
+.sub{font-size:11px;color:#888;margin-top:5px}
+button{cursor:pointer;font-family:inherit}
+.menu{
+ display:flex;gap:8px;padding:12px;
+}
+.menu button{
+ flex:1;background:#222;color:#d8b66a;
+ border:1px solid #39332a;padding:13px 5px;
+ border-radius:10px;font-size:13px;
+}
+.screen{padding:20px;min-height:180px}
+.expression{color:#888;text-align:left;min-height:30px}
+.result{
+ text-align:left;font-size:39px;
+ color:#fff;overflow-wrap:anywhere;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:7px;padding:12px;
+}
+.key{
+ height:65px;border:1px solid #292929;
+ border-radius:10px;background:#202020;
+ color:white;font-size:23px;
+}
+.op{color:#d9b86e}
+.clear{color:#ed6680}
+.equal{background:#e6c477;color:#17130a;font-weight:bold}
+.panel{padding:18px;display:none}
+.panel h2{color:#d9b86e}
+.panel button{
+ padding:13px;margin:4px;
+ background:#252525;color:#e5c77c;
+ border:1px solid #444;border-radius:9px;
+}
+.item{
+ padding:13px;border-bottom:1px solid #333;
+ display:flex;justify-content:space-between;
+ gap:10px;
+}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+.light{background:#eee;color:#171717}
+.light .key,.light .menu button,.light .panel button{
+ background:#ddd;color:#222;border-color:#bbb
+}
+.light .result{color:#111}
+.light header{border-color:#ccc}
+  
+button {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 16px #d4af37;
+}
+
+button:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
+.binary-box {
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 15px 0;
+  text-align: center;
+  color: #d4af37;
+}
+
+.binary-box input {
+  width: 90%;
+  padding: 14px;
+  margin: 18px 0;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  background: #080808;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+}
+
+.binary-box button {
+  background: #d4af37;
+  color: #111;
+  border: none;
+  padding: 12px;
+  margin: 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+#binaryResult {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 15px;
+  color: white;
+  direction: ltr;
+}
+
+  
+
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="brand">مهند الكمالي</div>
+  <div class="sub">الحاسبة الذكية</div>
+ </div>
+ <button onclick="settings()" style="background:none;border:0;color:#d9b86e;font-size:23px">⚙</button>
+</header>
+
+<nav class="menu">
+ <button onclick="show('normal')">العادية</button>
+ <button onclick="show('science')">العلمية</button>
+  <button onclick="show('binary')">الثنائي والعشري</button>
+ <button onclick="show('wallet')">المحفظة</button>
+</nav>
+
+<main id="normal">
+ <div class="screen">
+  <div class="expression" id="expression"></div>
+  <div class="result" id="result">0</div>
+ </div>
+ <div class="grid">
+  <button class="key clear" onclick="clearAll()">C</button>
+  <button class="key op" onclick="add('(')">(</button>
+  <button class="key op" onclick="add(')')">)</button>
+  <button class="key op" onclick="add('÷')">÷</button>
+  <button class="key" onclick="add('7')">7</button>
+  <button class="key" onclick="add('8')">8</button>
+  <button class="key" onclick="add('9')">9</button>
+  <button class="key op" onclick="add('×')">×</button>
+  <button class="key" onclick="add('4')">4</button>
+  <button class="key" onclick="add('5')">5</button>
+  <button class="key" onclick="add('6')">6</button>
+  <button class="key op" onclick="add('-')">−</button>
+  <button class="key" onclick="add('1')">1</button>
+  <button class="key" onclick="add('2')">2</button>
+  <button class="key" onclick="add('3')">3</button>
+  <button class="key op" onclick="add('+')">+</button>
+  <button class="key op" onclick="back()">⌫</button>
+  <button class="key" onclick="add('0')">0</button>
+  <button class="key" onclick="add('.')">.</button>
+  <button class="key equal" onclick="calculate()">=</button>
+ </div>
+</main>
+
+<section id="science" class="panel">
+  <button onclick="saveResult()">💾 حفظ في المحفظة</button>
+  <button onclick="copyCalculatorResult()">📋 نسخ النتيجة</button>
+ <h2>الحاسبة العلمية</h2>
+ <p>اختر الدالة ثم أدخل الرقم.</p>
+ <div class="grid">
+  <button class="key op" onclick="add('Math.sin(')">جا</button>
+  <button class="key op" onclick="add('Math.cos(')">جتا</button>
+  <button class="key op" onclick="add('Math.tan(')">ظا</button>
+  <button class="key op" onclick="add('Math.sqrt(')">√</button>
+  <button class="key op" onclick="add('Math.log10(')">لوغ</button>
+  <button class="key op" onclick="add('Math.log(')">لن</button>
+  <button class="key op" onclick="add('**2')">تربيع</button>
+  <button class="key op" onclick="add('**')">أس</button>
+  <button class="key op" onclick="add('Math.PI')">π</button>
+  <button class="key op" onclick="add('Math.E')">e</button>
+  <button class="key op" onclick="add('Math.abs(')">قيمة مطلقة</button>
+  <button class="key op" onclick="add('%')">%</button>
+ </div>
+ <button onclick="calculate()">احسب النتيجة</button>
+ <button onclick="show('normal')">العودة للحاسبة</button>
+</section>
+</section>
+
+<!-- بداية محول الأنظمة العددية -->
+<section id="binary" class="panel">
+ <h2>محول الأنظمة العددية</h2>
+
+ <div class="binary-box">
+  <h3 id="binaryMode">من عشري إلى ثنائي</h3>
+
+  <input id="binaryInput"
+   type="text"
+   inputmode="numeric"
+   placeholder="أدخل الرقم"
+   oninput="convertBinary()">
+
+  <button onclick="switchBinaryMode()">
+   تبديل وضع التحويل ⇄
+  </button>
+
+  <h3>النتيجة</h3>
+  <div id="binaryResult">0</div>
+
+  <button onclick="clearBinary()">مسح</button>
+  <button onclick="show('normal')">العودة للحاسبة</button>
+ </div>
+</section>
+<!-- نهاية محول الأنظمة العددية -->
+
+<section id="wallet" class="panel">
+
+<section id="wallet" class="panel">
+  
+<!-- منصة محول الأنظمة المتقدمة -->
+<section id="advanced" class="panel">
+  <h2>محول الأنظمة المتقدمة</h2>
+  <p>التحويل بين الأنظمة العددية</p>
+
+  <label>من النظام:</label>
+  <select id="advancedFrom">
+    <option value="2">ثنائي (Binary)</option>
+    <option value="10" selected>عشري (Decimal)</option>
+    <option value="8">ثماني (Octal)</option>
+    <option value="16">سادس عشري (Hexadecimal)</option>
+  </select>
+
+  <label>إلى النظام:</label>
+  <select id="advancedTo">
+    <option value="2">ثنائي (Binary)</option>
+    <option value="10">عشري (Decimal)</option>
+    <option value="8">ثماني (Octal)</option>
+    <option value="16" selected>سادس عشري (Hexadecimal)</option>
+  </select>
+
+  <input id="advancedInput" type="text"
+    placeholder="أدخل الرقم هنا">
+
+  <button onclick="convertAdvanced()">تحويل الآن</button>
+
+  <h3>النتيجة</h3>
+  <div id="advancedResult">النتيجة ستظهر هنا</div>
+
+  <button onclick="clearAdvanced()">مسح</button>
+  <button onclick="show('normal')">العودة للحاسبة</button>
+</section>
+<!-- نهاية المنصة -->
+
+ <h2>محفظة الحسابات</h2>
+ <p>النتائج المحفوظة</p>
+ <div id="saved"></div>
+ <button onclick="show('normal')">العودة للحاسبة</button>
+</section>
+
+<section id="settings" class="panel">
+ <h2>الإعدادات</h2>
+ <button onclick="document.body.classList.toggle('light')">تغيير الوضع الليلي / النهاري</button>
+ <button onclick="toggleLanguage()">العربية / English</button>
+ <button onclick="show('normal')">رجوع</button>
+</section>
+
+<footer>مهند الكمالي</footer>
+
+<script>
+let expression='';
+let lastResult='';
+function add(v){
+ expression+=v;
+ document.getElementById('expression').textContent=expression;
+ document.getElementById('result').textContent=expression;
+}
+function clearAll(){
+ expression='';
+ document.getElementById('expression').textContent='';
+ document.getElementById('result').textContent='0';
+}
+function back(){
+ expression=expression.slice(0,-1);
+ document.getElementById('expression').textContent=expression;
+ document.getElementById('result').textContent=expression||'0';
+}
+function calculate(){
+ try{
+  let safe=expression.replace(/×/g,'*').replace(/÷/g,'/');
+  if(!/^[0-9+\-*/().%\sA-Za-z]+$/.test(safe))throw Error();
+  let value=Function('"use strict";return ('+safe+')')();
+  if(!Number.isFinite(value))throw Error();
+  lastResult=String(Number(value.toFixed(10)));
+  document.getElementById('result').textContent=lastResult;
+  document.getElementById('expression').textContent=expression+' =';
+  expression=lastResult;
+ }catch(e){
+  document.getElementById('result').textContent='خطأ في العملية';
+ }
+}
+function show(id){
+ ['normal','science','wallet','settings'].forEach(x=>{
+  document.getElementById(x).style.display='none';
+ });
+ document.getElementById(id).style.display=
+ id==='normal'?'block':'block';
+ if(id==='wallet')loadSaved();
+}
+function settings(){show('settings')}
+ 
+function saveResult(){
+ if(!lastResult){
+  alert('لا توجد نتيجة لحفظها');
+  return;
+ }
+
+ let list=JSON.parse(localStorage.getItem('wallet')||'[]');
+
+ list.unshift({
+  value:lastResult,
+  expression:document.getElementById('expression').textContent,
+  date:new Date().toLocaleString('ar')
+ });
+
+ localStorage.setItem('wallet',JSON.stringify(list));
+
+ alert('تم حفظ العملية في المحفظة');
+ loadSaved();
+}
+ 
+
+function loadSaved(){
+ let list=JSON.parse(localStorage.getItem('wallet')||'[]');
+
+ document.getElementById('saved').innerHTML =
+ list.map(x=>
+  '<div class="item">' +
+  '<div>العملية: '+x.expression+'</div>' +
+  '<div>النتيجة: '+x.value+'</div>' +
+  '<small>'+x.date+'</small>' +
+  '</div>'
+ ).join('') || 'المحفظة فارغة';
+}
+
+function toggleLanguage(){
+ let en=document.documentElement.lang==='ar';
+ document.documentElement.lang=en?'en':'ar';
+ document.documentElement.dir=en?'ltr':'rtl';
+ alert(en?'English selected':'تم اختيار العربية');
+}
+document.addEventListener('keydown',e=>{
+ if(/[0-9.+\-*/()%]/.test(e.key))add(e.key);
+ if(e.key==='Enter')calculate();
+ if(e.key==='Backspace')back();
+});
+  
+document.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(25);
+  });
+});
+
+function copyCalculatorResult(){
+  const result = document.getElementById('result');
+  if (!result) return;
+
+  navigator.clipboard.writeText(result.textContent)
+    .then(() => alert('تم نسخ النتيجة'))
+    .catch(() => alert('تعذر النسخ'));
+}
+
+let binaryMode = "decimal";
+
+function convertBinary() {
+  const input = document.getElementById("binaryInput").value.trim();
+  const result = document.getElementById("binaryResult");
+
+  if (input === "") {
+    result.textContent = "0";
+    return;
+  }
+
+  if (binaryMode === "decimal") {
+    if (!/^\d+$/.test(input)) {
+      result.textContent = "أدخل رقماً عشرياً صحيحاً";
+      return;
+    }
+    result.textContent = BigInt(input).toString(2);
+
+  } else {
+    if (!/^[01]+$/.test(input)) {
+      result.textContent = "خطأ: استخدم 0 و1 فقط";
+      return;
+    }
+    result.textContent = BigInt("0b" + input).toString(10);
+  }
+}
+
+function switchBinaryMode() {
+  binaryMode = binaryMode === "decimal" ? "binary" : "decimal";
+
+  document.getElementById("binaryMode").textContent =
+    binaryMode === "decimal"
+      ? "من عشري إلى ثنائي"
+      : "من ثنائي إلى عشري";
+
+  clearBinary();
+}
+
+function clearBinary() {
+  document.getElementById("binaryInput").value = "";
+  document.getElementById("binaryResult").textContent = "0";
+}
+
+</script>
+</body>
+</html>
